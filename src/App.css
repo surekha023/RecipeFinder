@@ -1,38 +1,311 @@
-.App {
-  text-align: center;
+/* ================= GLOBAL STYLES ================= */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f5f5f5;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.container {
+  padding: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+h2 {
+  margin-bottom: 15px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* ================= NAVBAR ================= */
+.navbar {
+  background: #ff7043;
+  padding: 12px 25px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.navbar h2 {
+  margin: 0;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+.navbar button {
+  background: white;
+  color: #ff7043;
+  border: none;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.navbar button:hover {
+  background: #ffe2d7;
+}
+
+/* ================= LOGIN & REGISTER ================= */
+.login-container {
+  width: 320px;
+  margin: 80px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.login-container input,
+.login-container button {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 8px;
+  box-sizing: border-box;
+}
+
+.login-container input {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.login-container input:focus {
+  outline: none;
+  border-color: #ff7043;
+}
+
+.login-container button {
+  background: #ff7043;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+.login-container button:hover {
+  background: #e64a19;
+}
+
+.switch-text {
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.switch-text a {
+  color: #ff7043;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ================= VALIDATION ================= */
+.error {
+  color: red;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.error-text {
+  color: red;
+  font-size: 13px;
+  text-align: left;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* ================= SEARCH ================= */
+.search-box {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  width: 250px;
+  padding: 10px;
+  font-size: 16px;
+}
+
+.search-box button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background: #ff7043;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.search-box button:hover {
+  background: #e64a19;
+}
+
+/* ================= GRID ================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+/* ================= RECIPE / FAVORITES CARD ================= */
+.card {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+.card h3 {
+  margin: 10px 0;
+  font-size: 16px;
+}
+
+.card button {
+  margin-top: 10px;
+  background: #ff7043;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.card button:hover {
+  background: #e64a19;
+}
+
+/* ================= RECIPE DETAILS ================= */
+.details-card {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  max-width: 800px;
+  margin: auto;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.details-card img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.details-card h2 {
+  margin-top: 10px;
+}
+
+.details-card ul {
+  padding-left: 20px;
+}
+
+.details-card li {
+  margin-bottom: 5px;
+}
+
+.details-card p {
+  line-height: 1.6;
+}
+
+/* Back Button */
+.details-card + button,
+.container > button {
+  margin-bottom: 15px;
+  padding: 6px 12px;
+  background: #ff7043;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .search-box {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .login-container {
+    width: 90%;
   }
 }
+/* ---------- CATEGORY BUTTONS ---------- */
+.category-section {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.category-btn {
+  background: #ffe2d7;
+  color: #ff7043;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.category-btn:hover {
+  background: #ff7043;
+  color: white;
+}
+
+/* ---------- SECTION TITLE ---------- */
+.section-title {
+  text-align: center;
+  margin: 15px 0;
+  color: #333;
+}
+/* ================= FAVORITES IMAGE SIZE FIX ================= */
+.favorites-card img {
+  width: 100%;
+  max-width: 400px;   
+  height: 300px;      
+  object-fit: cover;
+  margin: 0 auto;
+  display: block;
+}
+
+
+
+  
+
+
